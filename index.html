@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カメラ</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+    }
+
+    video {
+      width: 100%;
+      max-width: 800px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<video id="camera" autoplay playsinline></video>
+
+<script>
+const video = document.getElementById("camera");
+
+async function startCamera() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: true,
+      audio: false
+    });
+    video.srcObject = stream;
+  } catch (err) {
+    alert("カメラを利用できません: " + err.message);
+  }
+}
+
+startCamera();
+</script>
+
+</body>
+</html>
